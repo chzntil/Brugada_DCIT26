@@ -318,11 +318,42 @@ section {
     margin-bottom: 2rem;
 }
 
+.quiz-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.25rem;
+}
+
+.quiz-card {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid rgb(225, 225, 225);
+    border-radius: 1rem;
+    background: rgb(250, 250, 250);
+}
+
+.quiz-card p {
+    font-weight: 500;
+}
+
 .quiz-activities-details-container { 
     display: flex;
     justify-content: center;
     flex-direction: column;
     align-items: center;
+}
+
+#quiz-and-activities .about-containers {
+    width: 100%;
+    align-items: stretch;
+}
+
+#quiz-and-activities .about-containers > .details-container:first-child {
+    flex: 3 1 660px;
+}
+
+#quiz-and-activities .about-containers > .details-container:last-child {
+    flex: 1 1 240px;
 }
 
 .about-container { 
@@ -355,8 +386,8 @@ section {
 
 .stacked-gallery {
     position: relative;
-    width: 300px;
-    height: 300px;
+    width: min(100%, 300px);
+    height: 220px;
     margin: 0 auto 1rem;
     cursor: pointer;
 }
@@ -476,5 +507,24 @@ section {
 /* Makes the quiz image clickable */
 .quiz-pic {
     cursor: pointer;
+}
+
+@media screen and (max-width: 700px) {
+    #quiz-and-activities {
+        margin-right: 1.25rem;
+        margin-left: 1.25rem;
+    }
+
+    #quiz-and-activities .arrow {
+        right: 0;
+    }
+
+    .quiz-gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+
+    .quiz-card {
+        padding: 0.75rem;
+    }
 }
 
