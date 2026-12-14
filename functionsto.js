@@ -6,6 +6,45 @@ function toggleMenu() {
     icon.classList.toggle("open");
 }
 
+const quizTabs = document.querySelectorAll("#quiz-and-activities .quiz-tab");
+const quizPanels = document.querySelectorAll("#quiz-and-activities .quiz-tab-panel");
+
+quizTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+        quizTabs.forEach((item) => {
+            const isSelected = item === tab;
+            item.classList.toggle("active", isSelected);
+            item.setAttribute("aria-selected", String(isSelected));
+            item.tabIndex = isSelected ? 0 : -1;
+        });
+
+        quizPanels.forEach((panel) => {
+            panel.hidden = panel.id !== tab.dataset.tab;
+        });
+    });
+
+    tab.addEventListener("keydown", (event) => {
+        const currentIndex = Array.from(quizTabs).indexOf(tab);
+        let nextIndex;
+
+        if (event.key === "ArrowRight") {
+            nextIndex = (currentIndex + 1) % quizTabs.length;
+        } else if (event.key === "ArrowLeft") {
+            nextIndex = (currentIndex - 1 + quizTabs.length) % quizTabs.length;
+        } else if (event.key === "Home") {
+            nextIndex = 0;
+        } else if (event.key === "End") {
+            nextIndex = quizTabs.length - 1;
+        } else {
+            return;
+        }
+
+        event.preventDefault();
+        quizTabs[nextIndex].focus();
+        quizTabs[nextIndex].click();
+    });
+});
+
 const galleryModal = document.getElementById("galleryModal");
 const galleryImage = document.querySelector(".gallery-modal-image");
 const closeButton = document.querySelector(".gallery-close");

@@ -298,62 +298,86 @@ section {
     margin: 0;
 }
 
-.arrow{ 
-    position: absolute;
-    right: -5rem;
-    bottom: 2.5rem;
-}
-
 /* QUIZ AND ACTIVITIES*/ 
 
 #quiz-and-activities {
     position: relative;
-    min-height: 60vh;
+    min-height: 0;
 }
 
-.quiz-sub-title { 
-    color:rgb(85,85,85); 
-    font-weight: 600;
-    font-size: 1.75rem;
-    margin-bottom: 2rem;
+.quiz-activities-details-container {
+    width: 100%;
+    margin: 0 auto 2rem;
+}
+
+.quiz-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 auto 1.5rem;
+    border-bottom: 1px solid rgb(225, 225, 225);
+}
+
+.quiz-tab {
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: rgb(85, 85, 85);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.quiz-tab:hover,
+.quiz-tab.active {
+    color: rgb(53, 53, 53);
+}
+
+.quiz-tab.active {
+    border-bottom-color: rgb(53, 53, 53);
+}
+
+.quiz-tab:focus-visible {
+    outline: 2px solid rgb(85, 85, 85);
+    outline-offset: 2px;
+}
+
+.quiz-tab-panel[hidden] {
+    display: none;
 }
 
 .quiz-gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
 }
 
 .quiz-card {
     min-width: 0;
-    padding: 1rem;
+    padding: 0.75rem;
     border: 1px solid rgb(225, 225, 225);
     border-radius: 1rem;
     background: rgb(250, 250, 250);
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quiz-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
 .quiz-card p {
     font-weight: 500;
 }
 
-.quiz-activities-details-container { 
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-}
-
-#quiz-and-activities .about-containers {
-    width: 100%;
-    align-items: stretch;
-}
-
-#quiz-and-activities .about-containers > .details-container:first-child {
-    flex: 3 1 660px;
-}
-
-#quiz-and-activities .about-containers > .details-container:last-child {
-    flex: 1 1 240px;
+.quiz-empty-state {
+    padding: 2rem 1rem;
+    color: rgb(85, 85, 85);
+    text-align: center;
 }
 
 .about-container { 
@@ -362,9 +386,93 @@ section {
     width: 80%;
 }
 
-#lab-activity,
+#projects,
 #exams {
     min-height: 45vh;
+}
+
+#projects .project-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 320px));
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+#projects .project-gallery {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 3 / 4;
+}
+
+#projects .gallery-photo {
+    object-fit: contain;
+    background: white;
+}
+
+#projects .project-photo-rotated {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: 133.333%;
+    height: 75%;
+}
+
+#projects .project-gallery .project-photo-rotated.gallery-photo-back {
+    transform: translate(-50%, -50%) rotate(88deg) translate(-4px, 4px);
+}
+
+#projects .project-gallery .project-photo-rotated.gallery-photo-front {
+    transform: translate(-50%, -50%) rotate(92deg) translate(4px, -4px);
+}
+
+#projects .project-gallery .gallery-photo-back {
+    transform: rotate(-2deg) translate(-2px, 2px);
+}
+
+#projects .project-gallery .gallery-photo-front {
+    transform: rotate(2deg) translate(2px, -2px);
+}
+
+#galleryModal .gallery-modal-image[src$="facultyeval1.jpg"],
+#galleryModal .gallery-modal-image[src$="Facultyeval2.jpg"] {
+    transform: rotate(90deg);
+    pointer-events: none;
+}
+
+#galleryModal .gallery-close,
+#galleryModal .gallery-nav {
+    z-index: 1;
+}
+
+.project-repository-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    width: fit-content;
+    margin: 2rem auto 0;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2rem;
+    background: rgb(53, 53, 53);
+    color: white;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-repository-button:hover {
+    background: rgb(30, 30, 30);
+    color: white;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.project-repository-button:focus-visible {
+    outline: 2px solid rgb(85, 85, 85);
+    outline-offset: 3px;
+}
+
+.project-github-icon {
+    width: 1.35rem;
+    height: 1.35rem;
 }
 
 .details-containers{ 
@@ -386,14 +494,19 @@ section {
 
 .stacked-gallery {
     position: relative;
-    width: min(100%, 300px);
-    height: 220px;
-    margin: 0 auto 1rem;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 0 auto 0.75rem;
     cursor: pointer;
 }
 
+#quiz-and-activities .gallery-photo {
+    object-fit: contain;
+    background: white;
+}
+
 #exams .details-container,
-#lab-activity .details-container {
+#projects .details-container {
     width: min(100%, 420px);
     margin: 0 auto;
 }
@@ -509,22 +622,169 @@ section {
     cursor: pointer;
 }
 
-@media screen and (max-width: 700px) {
-    #quiz-and-activities {
-        margin-right: 1.25rem;
-        margin-left: 1.25rem;
+@media screen and (max-width: 1100px) {
+    section {
+        margin-right: 2rem;
+        margin-left: 2rem;
+        min-height: 0;
     }
 
-    #quiz-and-activities .arrow {
-        right: 0;
+    #profile {
+        flex-direction: column;
+        height: auto;
+        gap: 1.5rem;
+        padding: 2rem 0;
+    }
+
+    #profile .section__pic-container {
+        width: min(100%, 320px);
+        height: auto;
+        flex: 0 1 auto;
+    }
+
+    #profile .section__pic {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+    }
+
+    #profile .section__text {
+        width: min(100%, 620px);
+    }
+
+    .section-container {
+        min-height: 0;
+        gap: 2rem;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    section {
+        margin-right: 1rem;
+        margin-left: 1rem;
+        padding-top: 2rem;
+    }
+
+    nav {
+        height: auto;
+        min-height: 4rem;
+        padding: 0.75rem 1rem;
+        box-sizing: border-box;
+    }
+
+    #hamburger-nav {
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+
+    #hamburger-nav .logo {
+        font-size: clamp(1rem, 5vw, 1.5rem);
+        line-height: 1.25;
+    }
+
+    .menu-links a {
+        font-size: 1.1rem;
+    }
+
+    #profile {
+        gap: 1rem;
+    }
+
+    #profile .section__pic-container {
+        width: min(75vw, 280px);
+    }
+
+    #profile .section__text {
+        width: 100%;
+    }
+
+    #profile .title {
+        font-size: clamp(1.75rem, 7.5vw, 2.4rem);
+    }
+
+    #profile .section__text__p2 {
+        font-size: 1.25rem;
+    }
+
+    .title {
+        font-size: clamp(1.75rem, 7.5vw, 2.4rem);
+    }
+
+    #about-me .section-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    #about-me .section__pic-container {
+        width: min(100%, 280px);
+        height: auto;
+    }
+
+    #about-me .about-pic {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    #about-me .about-details-container,
+    #about-me .about-containers,
+    #about-me .text-container {
+        width: 100%;
+    }
+
+    #about-me .about-containers {
+        gap: 1rem;
+        margin: 1rem 0;
+    }
+
+    .details-container {
+        box-sizing: border-box;
+        min-width: 0;
+        width: 100%;
+        flex: 1 1 100%;
+        padding: 1rem;
     }
 
     .quiz-gallery-grid {
-        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 1.25rem;
     }
 
-    .quiz-card {
-        padding: 0.75rem;
+    #quiz-and-activities .gallery-photo-back,
+    #projects .project-gallery .gallery-photo-back {
+        transform: rotate(-2deg) translate(-2px, 2px);
+    }
+
+    #quiz-and-activities .gallery-photo-front,
+    #projects .project-gallery .gallery-photo-front {
+        transform: rotate(2deg) translate(2px, -2px);
+    }
+
+    .quiz-tabs {
+        gap: 0;
+    }
+
+    .quiz-tab {
+        padding: 0.65rem 0.75rem;
+    }
+
+    #projects .project-gallery-grid {
+        grid-template-columns: minmax(0, 420px);
+    }
+
+    #projects .quiz-card {
+        box-sizing: border-box;
+    }
+
+    #exams .details-container {
+        box-sizing: border-box;
+        min-width: 0;
+    }
+}
+
+@media screen and (max-width: 340px) {
+    .quiz-gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
